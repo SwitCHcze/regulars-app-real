@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regulars – in progress</title>
+<meta name="description" content="Regulars is a student venture at the University of Portsmouth tackling student loneliness with small groups that meet every week.">
+<style>
+@font-face{font-family:'Archivo';font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:300 900;font-display:swap;src:url(fonts/figtree-latin.woff2) format('woff2')}
+:root{--blue:#2E47D6;--lime:#D3EE7A;--ink:#171A33;--muted:#5E6382;--app:#F6F7FB;--line:#E0E3EE;--display:"Archivo","Arial Narrow",system-ui,sans-serif;--body:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--app);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.logo{display:inline-flex;align-items:center;gap:10px;font:900 22px/1 var(--display);font-stretch:125%;letter-spacing:-.02em;text-decoration:none}
+.dots{display:grid;grid-template-columns:repeat(3,7px);gap:3.5px}
+.dots b{width:7px;height:7px;border-radius:50%;background:currentColor}
+.dots b:nth-child(2n){background:var(--lime)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--display);font-stretch:110%;letter-spacing:.08em;text-transform:uppercase}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(211,238,122,.8);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(211,238,122,0)}100%{box-shadow:0 0 0 0 rgba(211,238,122,0)}}
+
+/* Hero */
+.hero{background:var(--blue);color:#fff;padding:22px 0 72px;overflow:hidden;position:relative}
+.hero nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px}
+.hero .dots b{background:#fff}.hero .dots b:nth-child(2n){background:var(--lime)}
+.navlink{font:700 15px var(--body);text-decoration:none;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 16px}
+.navlink:hover{border-color:#fff}
+h1{font:900 clamp(40px,8vw,84px)/.98 var(--display);font-stretch:118%;letter-spacing:-.025em;margin:18px 0 22px;max-width:13ch}
+h1 em{font-style:normal;color:var(--lime)}
+.lead{font-size:clamp(18px,2.4vw,22px);max-width:36ch;color:rgba(255,255,255,.88);margin:0 0 32px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;border-radius:999px;padding:15px 24px;font:700 16px var(--body);text-decoration:none}
+.btn.lime{background:var(--lime);color:#2B3A06}
+.btn.ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.ring{position:absolute;right:-140px;bottom:-200px;width:520px;height:520px;border-radius:50%;border:70px solid rgba(255,255,255,.07)}
+
+/* Sections */
+section{padding:72px 0}
+h2{font:900 clamp(30px,5vw,46px)/1.05 var(--display);font-stretch:112%;letter-spacing:-.02em;margin:10px 0 18px;max-width:20ch}
+.kicker{color:var(--blue)}
+.intro{color:var(--muted);max-width:56ch;margin:0 0 36px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.stat .n{font:900 46px/1 var(--display);font-stretch:115%;color:var(--blue);letter-spacing:-.02em}
+.stat p{margin:10px 0 8px}
+.stat cite{font-style:normal;font-size:13px;color:var(--muted)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:start;margin-top:40px}
+.quote{font:800 clamp(22px,3.2vw,30px)/1.25 var(--display);font-stretch:105%;border-left:6px solid var(--lime);padding-left:20px;margin:0}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;font:800 18px var(--display);margin-bottom:14px}
+.steps h3{font:800 20px/1.2 var(--display);font-stretch:105%;margin:0 0 6px}
+.steps p{margin:0;color:var(--muted)}
+
+.dark{background:var(--ink);color:#fff}
+.dark .kicker{color:var(--lime)}
+.dark .intro{color:rgba(255,255,255,.75)}
+.timeline{display:grid;gap:0;max-width:640px;margin-top:8px}
+.tl{display:grid;grid-template-columns:22px 1fr;gap:16px;padding-bottom:26px;position:relative}
+.tl::before{content:"";position:absolute;left:10px;top:24px;bottom:0;width:2px;background:rgba(255,255,255,.18)}
+.tl:last-child::before{display:none}
+.tl i{width:22px;height:22px;border-radius:50%;border:3px solid var(--lime);margin-top:2px}
+.tl.done i{background:var(--lime)}
+.tl b{display:block;font:800 18px var(--display);font-stretch:105%}
+.tl span{color:rgba(255,255,255,.72)}
+
+.help{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;max-width:720px}
+.help h3{font:800 22px var(--display);margin:0 0 8px}
+.help p{margin:0;color:var(--muted)}
+
+footer{padding:40px 0 60px;font-size:14px;color:var(--muted)}
+footer ol{padding-left:20px;margin:12px 0 28px}
+footer li{margin-bottom:6px;word-break:break-word}
+.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top" aria-label="Regulars"><i class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i>Regulars</a>
+      <a class="navlink" href="app.html">Try the app</a>
+    </nav>
+    <span class="eyebrow"><i class="pulse"></i>In progress · University of Portsmouth</span>
+    <h1>Nobody should do first year <em>alone.</em></h1>
+    <p class="lead">Regulars puts first-year students in a small group of four to six that meets every week for six weeks, with a trained student host. Free for students. No swiping, no drinking required.</p>
+    <div class="btns">
+      <a class="btn lime" href="app.html">See the app</a>
+      <a class="btn ghost" href="#problem">Why it matters</a>
+    </div>
+  </div>
+  <div class="ring" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section id="problem">
+    <div class="wrap">
+      <span class="eyebrow kicker">The problem</span>
+      <h2>Student loneliness is common, and the first weeks matter most.</h2>
+      <p class="intro">Leaving home for university is a known risk period for loneliness (Vasileiou et al., 2019). Students who miss their group in the first weeks of term often stay on the outside.</p>
+      <div class="stats">
+        <div class="stat"><div class="n">1 in 9</div><p>UK undergraduates don't feel they belong at their university. Another 1 in 5 aren't sure.</p><cite>Neves et al., 2026</cite></div>
+        <div class="stat"><div class="n">2×</div><p>Dissatisfaction with friendships is more than twice as common at 16–19 as at 20–24.</p><cite>Mintel, 2026</cite></div>
+        <div class="stat"><div class="n">61%</div><p>of students find leisure time too expensive. One in five doesn't drink, and 40% want alcohol-free events.</p><cite>Mintel, 2018</cite></div>
+      </div>
+      <div class="why">
+        <p class="quote">Friends are made by spending repeated time with the same people: around 50 hours for a casual friend, over 200 for a close one (Hall, 2019).</p>
+        <p class="intro" style="margin:0">A one-off event can't give people that time. Welcome weeks, societies and wellbeing services widen the circle, but they aren't built around the same faces, week after week. Regulars is.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow kicker">How it works</span>
+      <h2>Same group. Every week. Six weeks.</h2>
+      <ol class="steps">
+        <li><h3>Sign up</h3><p>With your university email. Pick the activities you fancy and the times you can make.</p></li>
+        <li><h3>Get matched</h3><p>Into a group of four to six students you haven't met yet.</p></li>
+        <li><h3>Meet weekly</h3><p>Coffee, a walk, a games night, with a trained student host. Vote on what's next and get discounts near campus.</p></li>
+        <li><h3>Stay or step away</h3><p>After two weeks, keep your place or step away. No reason needed.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dark" id="progress">
+    <div class="wrap">
+      <span class="eyebrow kicker">Where we are</span>
+      <h2>Built by students, for students.</h2>
+      <p class="intro">Regulars is a student venture on the entrepreneurship course at the University of Portsmouth. Here's the plan.</p>
+      <div class="timeline">
+        <div class="tl done"><i></i><div><b>Idea and research</b><span>The problem, the evidence and the business model.</span></div></div>
+        <div class="tl done"><i></i><div><b>Working app</b><span>The first version of the app, built by the team. <a href="app.html">Try it</a>.</span></div></div>
+        <div class="tl"><i></i><div><b>Launch at Portsmouth</b><span>With the university and halls providers, starting with a September intake.</span></div></div>
+        <div class="tl"><i></i><div><b>More universities</b><span>Three universities in year 2, six in year 3.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="help">
+        <h3>Feeling lonely right now?</h3>
+        <p>You don't have to wait for Regulars. Your university's wellbeing service and your Students' Union are there to help, and talking to someone is a good first step.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Sources</strong>
+    <ol>
+      <li>Hall, J. A. (2019). How many hours does it take to make a friend? <i>Journal of Social and Personal Relationships, 36</i>(4), 1278–1296.</li>
+      <li>Mintel. (2018). Student lifestyles – UK – December 2018.</li>
+      <li>Mintel. (2026). Lifestyles of Gen Z – UK – 2026.</li>
+      <li>Neves, J., Stephenson, R., &amp; Armstrong, C. (2026). <i>Student academic experience survey 2026</i>. Advance HE &amp; Higher Education Policy Institute. <a href="https://www.hepi.ac.uk/wp-content/uploads/2026/06/Student_Academic_Experience_Survey_2026.pdf">hepi.ac.uk</a></li>
+      <li>Vasileiou, K., et al. (2019). Coping with loneliness at university: A qualitative interview study with students in the UK. <i>Mental Health &amp; Prevention, 13</i>, 21–30. <a href="https://doi.org/10.1016/j.mhp.2018.11.002">doi.org/10.1016/j.mhp.2018.11.002</a></li>
+    </ol>
+    <div class="fine">
+      <a class="logo" href="#top" style="color:var(--ink);font-size:18px"><i class="dots" aria-hidden="true" style="color:var(--blue)"><b></b><b></b><b></b><b></b><b></b><b></b></i>Regulars</a>
+      <span>A student venture · Portsmouth, UK</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!doctype html><html lang="en-GB"><head><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Regulars">
+<meta name="description" content="The same small group, once a week, for something easy.">
+<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Regulars Student App</title>
+<meta name="csrf-token" content="demo">
+<meta name="theme-color" content="#2E47D6">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.lang = 'en-GB'; document.documentElement.dataset.uni = 'regulars';</script>
+
+<div class="stage">
+  <aside class="about">
+    <div class="logo"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i>Regulars</div>
+    <h1>The same small group, once a week, for something easy.</h1>
+    <p>Students who find it hard to make friends are often the least likely to go looking. So Regulars reaches them through their university: halls, welcome week, the Students’ Union and societies, with the wellbeing team as one channel among several. To students it’s simply something easy to do each week. Groups are up to six, the same people every week.</p>
+    <p>Free for students. Universities and halls pay a fee per term, and local partner businesses pay a small fee each time a member uses one of their offers.</p>
+    <p id="aboutProgramme" class="about-prog"></p>
+    <div class="demo-about"><span class="label">Demo copy</span><p>This is the real Regulars student app with its server swapped for recorded example data. The programme, venues, host and other students are made up. Nothing you enter is saved or sent.</p><p>Use the strip at the top of the phone to jump to a stage: waiting list, offered a place, or in a group.</p><a id="basicLink" href="#demo" hidden></a></div>
+    <a id="partnerLink" href="#demo" hidden></a>
+    <span class="tag" id="envTag" hidden></span>
+  </aside>
+
+  <div class="device">
+    <div class="demo-strip"><b>Demo</b><span>Example data. Nothing is saved or sent.</span><select id="demoJump" aria-label="Jump to a stage"></select></div>
+    <p class="demo-note" id="demoNote" role="status" hidden></p>
+    <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+    <p class="offbar" id="offbar" role="status" hidden>You’re offline. Nothing you tap now is saved until you reconnect.</p>
+    <header class="appbar" id="appbar" hidden>
+      <div class="logo"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i>Regulars</div>
+      <span class="label wk" id="weekLabel" hidden>Week <span id="weekNo">1</span> of <span id="weekOf">8</span></span>
+      <span class="right"><button class="themebtn" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button><button class="me-av a1" id="meAv" data-go="sc-me" aria-label="Your profile and settings">?</button></span>
+    </header>
+
+    <main class="view" id="view">
+
+      <section class="screen loading" id="sc-loading">
+        <div class="finding"><div class="pulse" aria-hidden="true"><i></i><i></i><i></i></div><p>Loading…</p></div>
+      </section>
+
+      <!-- ===== Before sign-up: look around first ===== -->
+
+      <section class="screen welcome" id="sc-welcome" hidden>
+        <div class="rowbetween"><div class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div><button class="themebtn" data-theme-toggle aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button></div>
+        <div>
+          <p class="via" id="viaText" hidden></p>
+          <h1 class="big">Fancy doing something with a few people this week?</h1>
+          <p>A small group, once a week, for something easy. <span id="welcomeExamples"></span> The same faces each time, so it gets easier. Come on your own or bring a friend.</p>
+          <p>Members also get discounts at places near campus.</p>
+        </div>
+        <div>
+          <div id="welcomeActions"></div>
+          <button class="btn install" id="installBtn" hidden>Add Regulars to your home screen</button>
+          <small id="iosHint" hidden>To install on iPhone: tap Share, then "Add to Home Screen".</small>
+          <small id="signedInAs" hidden></small>
+        </div>
+      </section>
+
+      <section class="screen" id="sc-how" hidden>
+        <button class="back" data-go="sc-welcome">← Back</button>
+        <div class="title"><h2>How Regulars works</h2><p>Free for students: your university pays for it, not you.</p></div>
+        <div class="steps">
+          <div class="step"><b>1</b><div><strong>Say what you’d fancy</strong><p>Takes about a minute. No profile to write, no reasons needed.</p></div></div>
+          <div class="step"><b>2</b><div><strong>Join a group of up to six</strong><p id="howStep2">Students who can make the same weekly time as you, with a named host.</p></div></div>
+          <div class="step"><b>3</b><div><strong>Meet once a week, for <span id="howWeeks">8</span> weeks</strong><p>The same people each time, so you always know who’ll be there.</p></div></div>
+        </div>
+
+        <div class="card example" id="howExample" hidden></div>
+
+        <details class="card fold">
+          <summary>What your group can and can’t see</summary>
+          <div class="rule r1"><div><b>Your group sees</b><p>Your first name, your initial, what you said you’d fancy, and whether you’re coming this week.</p></div></div>
+          <div class="rule r3"><div><b>Your group never sees</b><p>Your email, why you joined, your picture, anything you tell the Regulars team privately, or any concern you report.</p></div></div>
+          <div class="rule r4"><div><b>Your university sees</b><p>Only totals, like how many students came this week. Never your name or your answers.</p></div></div>
+        </details>
+
+        <details class="card fold">
+          <summary>What you’re agreeing to</summary>
+          <div id="agreeText" class="agree"></div>
+        </details>
+
+        <details class="card fold">
+          <summary>Is it for me?</summary>
+          <p class="fold-p">People join because they’re new, their friends are busy, or big events and societies aren’t their thing. Some come on their own and some bring a friend. You don’t have to explain why, and you don’t have to be chatty. Quiet is fine.</p>
+        </details>
+
+        <div class="grid10">
+          <button class="btn primary" data-go="sc-pick" id="howJoin">Choose what you’d fancy</button>
+          <button class="btn ghost" data-go="sc-intro" id="howIntro">Meet a host first</button>
+          <p class="hint center">You won’t need to give any details until the last step.</p>
+        </div>
+      </section>
+
+      <!-- ===== Sign-up: 3 short steps ===== -->
+
+      <section class="screen" id="sc-pick" hidden>
+        <button class="back" data-go="sc-how">← Back</button>
+        <div class="prog" role="img" aria-label="Step 1 of 3"><i class="on"></i><i></i><i></i></div>
+        <div class="title"><h2>What would you fancy doing?</h2><p>Pick any that sound good.</p></div>
+        <div class="acts" id="pickActs"></div>
+        <div class="card" id="pickExamples" hidden aria-live="polite">
+          <span class="label">That could be</span>
+          <div id="pickExampleList" class="grid10"></div>
+        </div>
+        <button class="btn primary" id="pickNext" data-go="sc-fit" disabled>Next</button>
+      </section>
+
+      <section class="screen" id="sc-fit" hidden>
+        <button class="back" data-go="sc-pick">← Back</button>
+        <div class="prog" role="img" aria-label="Step 2 of 3"><i class="on"></i><i class="on"></i><i></i></div>
+        <div class="title"><h2>A few things to find the right group</h2><p>All optional. Skip anything you like.</p></div>
+
+        <fieldset class="q"><legend>Any days that never work?</legend><p class="hint">Tap a day to rule it out. Leave the days that could work.</p><div class="days" id="fitDays"></div></fieldset>
+        <fieldset class="q"><legend>How much chat suits you? <span class="opt-tag">optional</span></legend><div class="tiers" id="fitStyle"></div></fieldset>
+        <fieldset class="q" id="fitAccessQ" hidden><legend>Anything that would make it easier to come? <span class="opt-tag">optional</span></legend><div class="tiers" id="fitAccess"></div></fieldset>
+
+        <p class="hint">We never ask about your health, why you’re joining, or your course.</p>
+        <p class="err" id="fitErr" role="alert" hidden></p>
+        <button class="btn primary" id="fitNext">Next</button>
+      </section>
+
+      <form class="screen" id="sc-verify" hidden novalidate>
+        <button type="button" class="back" data-go="sc-fit">← Back</button>
+        <div class="prog" role="img" aria-label="Step 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="title"><h2>Last step: your university email</h2><p>Regulars is only for students, so this keeps groups safe. Nobody in your group sees it.</p></div>
+        <div id="verifyClosed" class="card" hidden><b>Enrolment is closed</b><p>This programme isn’t taking new people right now, so nothing can be submitted.</p></div>
+
+        <div class="fld" id="emailFld"><label for="obEmail">University email</label><input id="obEmail" type="email" autocomplete="email" placeholder="name@university.ac.uk" aria-describedby="obEmailErr"><span class="err" id="obEmailErr" hidden></span><span class="unimatch" id="uniOk" hidden>✓ <span id="uniOkName"></span></span></div>
+        <p class="hint" id="signedAs" hidden></p>
+        <div class="fld"><label for="obName">What should your group call you?</label><input id="obName" autocomplete="given-name" maxlength="40" placeholder="Your first name"></div>
+        <fieldset class="q">
+          <legend>Picture <span class="opt-tag">optional</span></legend>
+          <p class="hint mb8">Your initial on a colour is fine. A photo stays on this phone only – it’s never uploaded.</p>
+          <div class="avs" id="avs">
+            <button type="button" class="avopt a1" data-colour="a1" aria-pressed="true" aria-label="Blue">?</button>
+            <button type="button" class="avopt a2" data-colour="a2" aria-pressed="false" aria-label="Green">?</button>
+            <button type="button" class="avopt a3" data-colour="a3" aria-pressed="false" aria-label="Pink">?</button>
+            <button type="button" class="avopt a4" data-colour="a4" aria-pressed="false" aria-label="Striped">?</button>
+            <button type="button" class="avopt a5" data-colour="a5" aria-pressed="false" aria-label="Dark">?</button>
+            <label class="avopt up" id="upLbl" tabindex="0" role="button" aria-label="Add a photo (optional, stays on this phone)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><input type="file" id="obPhoto" accept="image/*" hidden></label>
+          </div>
+        </fieldset>
+        <label class="check-row" for="obAge"><input type="checkbox" id="obAge"> <span>I am 18 or over</span></label>
+        <label class="check-row" for="obAgree"><input type="checkbox" id="obAgree"> <span>I’ve read <a href="#" id="agreeOpen">what I’m agreeing to</a> and want to join</span></label>
+        <details class="card fold" id="agreeFold"><summary>What you’re agreeing to</summary><div class="agree" id="agreeText2"></div></details>
+
+        <div class="fld" id="codeFld" hidden><label for="obCode">Enter the code we emailed you</label><input id="obCode" autocomplete="one-time-code" inputmode="text" maxlength="12" placeholder="ABCD-EFGH"><span class="hint" id="codeHint"></span></div>
+        <div class="fld" id="totpFld" hidden><label for="obTotp">Authenticator code (staff accounts)</label><input id="obTotp" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></div>
+        <p class="err" id="verifyErr" role="alert" hidden></p>
+        <div>
+          <button class="btn primary" type="submit" id="joinBtn">Find my group</button>
+          <p class="hint center mt8" id="verifyHint">We’ll email you a code to confirm – no password. Checking it shows you can read that mailbox; it isn’t a check of your enrolment.</p>
+        </div>
+      </form>
+
+      <section class="screen" id="sc-match" hidden>
+        <div class="finding" id="obWait"><div class="pulse"><i></i><i></i><i></i></div><h2>Saving your place</h2><p>One moment.</p></div>
+        <div id="obDone" hidden class="grid18">
+          <div class="title"><h2 id="obTitle">You’re on the waiting list</h2><p id="obSub"></p></div>
+          <div class="card"><span class="label">What happens next</span><ul class="steps-list" id="obNext"></ul></div>
+          <div class="card"><span class="label">Your choices</span><ul class="facts" id="obWhy"></ul><p class="hint">Never matched on how you feel, your health or your course.</p></div>
+          <button class="btn primary" id="enter">See your week</button>
+        </div>
+      </section>
+
+      <section class="screen" id="sc-choices" hidden>
+        <button class="back" data-go="sc-week">← Back</button>
+        <div class="title"><h2 id="chTitle">This group doesn’t work for you?</h2><p id="chSub"></p></div>
+        <div id="chBody" class="grid18"></div>
+      </section>
+
+      <form class="screen" id="sc-intro" hidden novalidate>
+        <button type="button" class="back" data-go="sc-how">← Back</button>
+        <div class="title"><h2>Meet a host first</h2><p>A short, informal hello before you decide anything. It isn’t counselling and there’s no commitment.</p></div>
+        <div id="introBody" class="grid14"></div>
+      </form>
+
+      <!-- ===== Main app: This week, Group, Support ===== -->
+
+      <section class="screen" id="sc-week" hidden>
+        <div class="hello"><h2 id="hello">Hi there</h2><p id="helloSub">Here’s your week.</p></div>
+        <div id="checkCard"></div>
+        <div id="nextStep"></div>
+        <div class="card" id="wentCard" hidden></div>
+        <div id="testNote" class="card soft-note" hidden><b>Test programme.</b> Test accounts and made-up venues only.</div>
+        <div id="statusCard"></div>
+
+        <div id="todayCard"></div>
+        <div class="plan" id="planHero" hidden>
+          <span class="label" id="planLabel"></span>
+          <h2><span id="planIcon" aria-hidden="true"></span> <span id="planName"></span></h2>
+          <div class="pwhen"><b id="planWhen"></b><span id="planWhere"></span><small id="planMeet"></small></div>
+          <ul class="facts on-accent" id="planFacts"></ul>
+          <div class="row" id="planButtons">
+            <button class="btn lime" id="in" aria-pressed="false">I’m in</button>
+            <button class="btn ghost" id="out" aria-pressed="false">Can’t make it</button>
+          </div>
+          <div class="whobar"><div class="faces" id="weekFaces"></div><span><b id="goingN">0</b> of <span id="goingOf">6</span> coming</span></div>
+          <p class="small" id="goingNames"></p>
+          <p class="msg" id="msg" role="status"></p>
+        </div>
+
+        <div class="card" id="altCard" hidden>
+          <span class="label">Can’t make it this week?</span>
+          <p class="hint">Suggest another time for this week and your group votes on it. Or just skip – no reason needed.</p>
+          <button class="btn primary" data-go="sc-vote" id="altSuggest">Suggest another time</button>
+          <button class="btn ghost" id="altSkip">No thanks, just skip this week</button>
+        </div>
+
+
+        <div class="card book" id="buddyCard" hidden>
+          <span class="label">Want company walking in?</span>
+          <div id="buddyBody" class="grid10"></div>
+        </div>
+
+        <div class="sec" id="beforeSec" hidden>
+          <h3 class="sec-title" id="beforeTitle">Before you go</h3>
+          <div class="card">
+            <div class="rule r4"><div><b>Where to meet</b><p id="fMeet"></p><a class="linkout" id="dirLink" href="#" target="_blank" rel="noopener">Directions ↗</a></div></div>
+            <div class="rule r4"><div><b>When you get there</b><p id="fArrive"></p></div></div>
+            <div class="rule r4"><div><b>Who’ll be there</b><p id="fWho"></p></div></div>
+            <div class="rule r4"><div><b>Cost</b><p>Free.</p></div></div>
+            <div class="rule r4"><div><b>Getting in and around</b><p id="fAccess"></p></div></div>
+            <div class="rule r4" id="fFallbackRow" hidden><div><b>If the host is delayed</b><p id="fFallback"></p></div></div>
+            <div class="rule r1"><div><b>Changed your mind?</b><p>That’s fine, even on the day. Tap “Can’t make it”. Nobody is told why.</p></div></div>
+            <button class="btn ghost" data-ask="question">Ask something privately</button>
+          </div>
+        </div>
+
+        <div class="card" id="otherOpt" hidden>
+          <span class="label">This week’s other option</span>
+          <div id="otherBody"></div>
+          <p class="hint" id="otherHint"></p>
+        </div>
+
+        <details class="card fold" id="talkCard">
+          <summary>Something to talk about</summary>
+          <p class="v-head" id="talkQ"></p>
+          <p class="hint">Asking a question is the easiest way in. Most people are glad someone did.</p>
+          <button class="btn ghost" id="talkNext">Another one</button>
+        </details>
+
+        <details class="card fold" id="remindCard">
+          <summary>Reminders</summary>
+          <label class="sw" for="remSwitch"><span><b>Email reminders</b><small>The day before (5pm) and 2 hours before, with an easy way to say you can’t come</small></span><input type="checkbox" id="remSwitch" role="switch"></label>
+          <a class="linkout" id="icsLink" href="#" hidden>Add this week to your calendar ↗</a>
+        </details>
+      </section>
+
+      <section class="screen" id="sc-group" hidden>
+        <div class="title"><h2>Your group</h2><p id="groupSub">The same people every week, for 8 weeks.</p></div>
+        <div class="card pb6" id="membersCard"><ul class="members" id="members"></ul></div>
+        <p class="hint mt-12" id="membersNote"></p>
+
+        <div class="card">
+          <span class="label">Just between you and the Regulars team</span>
+          <p class="hint">Nobody in your group is told.</p>
+          <button class="btn ghost" data-ask="change_group">This group isn’t working for me</button>
+          <button class="btn ghost" data-ask="concern">Something made me uncomfortable</button>
+        </div>
+
+        <div class="card">
+          <span class="label">Know someone who might like this?</span>
+          <p>Send them a link. Only if you think they’d like it: there’s no reward, and we won’t tell you whether they join.</p>
+          <button class="btn ghost" id="shareInvite">Share an invite link</button>
+          <p class="msg" id="shareMsg" role="status"></p>
+        </div>
+
+        <div class="sec">
+          <h3 class="sec-title">How it works</h3>
+          <details class="card fold">
+            <summary>Can’t make it some weeks?</summary>
+            <div class="rule r1"><div><b>Just tap “Can’t make it”</b><p>Any week, no reason needed, no limit. A day’s notice helps the group, but it’s not a rule.</p></div></div>
+            <div class="rule r1"><div><b>Need a break?</b><p id="ruleBreak">Pause in your profile. Your place is kept.</p></div></div>
+            <div class="rule r1"><div><b>Missed some without saying?</b><p id="ruleMissed">It happens. You may get one friendly message. Nobody else is told.</p></div></div>
+          </details>
+          <details class="card fold">
+            <summary>Keeping your place</summary>
+            <div class="rule r4"><div><b>Groups need people who come</b><p id="ruleNotice">If we haven’t heard from you for a while, we’ll ask if you’d like to keep your place.</p></div></div>
+            <div class="rule r4"><div><b>If you don’t reply</b><p id="ruleRelease">Your place may go to someone waiting, so the group stays big enough. A person decides, never the app, and we tell you first.</p></div></div>
+            <div class="rule r1"><div><b>You can always come back</b><p>Any time, even mid-term. Your old group may be full, so you might be offered a different one.</p></div></div>
+          </details>
+          <details class="card fold">
+            <summary>Each week</summary>
+            <div class="rule r4"><div><b>Two options, same time and place</b><p>Your group can choose between two approved activities. No endless voting: if nobody minds, or it’s a tie, the first one goes ahead.</p></div></div>
+            <div class="rule r4"><div><b>Small weeks still happen</b><p>If only a few people can come, a hosted session usually still goes ahead. If it has to be cancelled, you’re told and offered an alternative.</p></div></div>
+            <div class="rule r4"><div><b>Your host</b><p>A trained volunteer student hosts every meet-up and can meet you on the way in.</p></div></div>
+          </details>
+        </div>
+      </section>
+
+      <section class="screen" id="sc-vote" hidden>
+        <div class="title"><h2>Vote</h2><p>Changes your group decides together.</p></div>
+        <div id="voteBody" class="grid18"></div>
+      </section>
+
+      <section class="screen" id="sc-support" hidden>
+        <div class="title"><h2>Support</h2><p>Here whenever you want it. Nothing on this page is shared with your group or your university.</p></div>
+
+        <div class="card" id="helpCard">
+          <span class="label">Talk to someone</span>
+          <div class="rule r1"><div><b>Samaritans: 116 123</b><p>Call free, any time, day or night. You don’t have to be in crisis to call.</p></div></div>
+          <div class="rule r1"><div><b>Shout: text SHOUT to 85258</b><p>Free, private support by text, any time.</p></div></div>
+          <div class="rule r1"><div><b>Student Space</b><p>Free support made for students by Student Minds: studentspace.org.uk</p></div></div>
+          <div class="rule r1" id="uniSupportRow" hidden><div><b>At your university</b><p id="uniSupport" class="prewrap"></p><p class="hint" id="uniSupportChecked"></p></div></div>
+          <p class="v-note">If you’re in danger right now, call 999.</p>
+        </div>
+
+        <div class="card">
+          <span class="label">Talk to the Regulars team</span>
+          <p class="hint" id="monitorHours"></p>
+          <button class="btn ghost" data-ask="question">Ask the coordinator something</button>
+          <button class="btn ghost" data-ask="access">Something would make it easier to come</button>
+          <button class="btn ghost" data-ask="concern">Report a concern</button>
+        </div>
+
+        <div class="card" id="uniProgramsCard" hidden>
+          <span class="label">More free things to do at <span id="uniShort"></span></span>
+          <div id="uniPrograms" class="grid14"></div>
+          <p class="v-note">Run by the university, not Regulars. Check the link for this term’s times.</p>
+        </div>
+      </section>
+
+      <!-- ===== End of the cycle: would you do it again? (private) ===== -->
+
+      <form class="screen" id="sc-again" hidden novalidate>
+        <button type="button" class="back" data-go="sc-week">← Back</button>
+        <div class="title"><h2>Fancy doing this again?</h2><p>Tell us who you’d be happy to be in a group with next term. It’s only used when new groups are formed.</p></div>
+        <div class="card soft-note"><b>Only you see your answers. Nobody is ever told who said no.</b></div>
+        <fieldset class="q"><legend>People from your group</legend><div class="card" id="againMembers"></div></fieldset>
+        <fieldset class="q"><legend>Next time <span class="opt-tag">optional</span></legend><div class="grid10" id="againNext"></div></fieldset>
+        <fieldset class="q"><legend>Hosting <span class="opt-tag">optional</span></legend><div class="card"><label class="sw" for="againHost"><span><b>I’d be up for hosting a group</b><small>Hosts are trained student volunteers, and it counts towards employability awards. We’ll get in touch, with no obligation.</small></span><input type="checkbox" id="againHost" role="switch"></label></div></fieldset>
+        <div>
+          <button class="btn primary" type="submit">Save my answers</button>
+          <p class="msg mt8" id="againDone" role="status"></p>
+          <p class="hint center" id="againHint">You can change your answers until the end of the week.</p>
+        </div>
+        <button type="button" class="back center-self" data-go="sc-week">Not now</button>
+      </form>
+
+      <!-- ===== Perks: discounts near campus for members ===== -->
+
+      <section class="screen" id="sc-perks" hidden>
+        <div class="title"><h2>Perks</h2><p>Discounts at places near campus, just for Regulars members.</p></div>
+        <div id="perksBody" class="grid18"></div>
+      </section>
+
+      <section class="screen" id="sc-redeem" hidden>
+        <button class="back" data-go="sc-perks">← Back</button>
+        <div id="redeemBody" class="grid18"></div>
+        <button class="btn primary" data-go="sc-perks">Done</button>
+      </section>
+
+      <!-- ===== Private message to the Regulars team ===== -->
+
+      <form class="screen" id="sc-ask" hidden novalidate>
+        <button type="button" class="back" id="askBack">← Back</button>
+        <div class="title"><h2 id="askTitle"></h2><p id="askSub"></p></div>
+        <div class="tiers" id="askQuick"></div>
+        <div class="fld"><label for="askText">Your message <span class="opt-tag" id="askOptional">optional</span></label><textarea id="askText" rows="5" maxlength="3000"></textarea></div>
+        <button class="btn primary" type="submit" id="askSend">Send privately</button>
+        <p class="msg" id="askDone" role="status"></p>
+      </form>
+
+      <!-- ===== Your profile and settings ===== -->
+
+      <section class="screen" id="sc-me" hidden>
+        <button class="back" id="meBack">← Back</button>
+        <div class="me-head">
+          <span id="meBig" class="me-big a1"></span>
+          <div><h2 id="meTitle">Your profile</h2><p id="meUni"></p></div>
+        </div>
+        <p class="saved" id="meSaved" role="status"></p>
+
+        <div class="sec">
+          <h3 class="sec-title">Taking a break</h3>
+          <div class="card"><div class="tiers three" id="pauseOpts"></div><p class="hint" id="pauseNote">Your place in the group is kept.</p></div>
+        </div>
+
+        <div class="sec">
+          <h3 class="sec-title">Your name and picture</h3>
+          <div class="card">
+            <div class="fld"><label for="meName">What your group calls you</label><input id="meName" autocomplete="given-name" maxlength="40"></div>
+            <div class="avs" id="meAvs">
+              <button class="avopt a1" data-colour="a1" aria-label="Blue"></button>
+              <button class="avopt a2" data-colour="a2" aria-label="Green"></button>
+              <button class="avopt a3" data-colour="a3" aria-label="Pink"></button>
+              <button class="avopt a4" data-colour="a4" aria-label="Striped"></button>
+              <button class="avopt a5" data-colour="a5" aria-label="Dark"></button>
+              <label class="avopt up" id="meUpLbl" tabindex="0" role="button" aria-label="Add a photo (stays on this phone)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><input type="file" id="mePhoto" accept="image/*" hidden></label>
+            </div>
+            <p class="hint">Your picture stays on this phone. Your group sees your initial.</p>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3 class="sec-title">What you’d fancy</h3>
+          <div class="card"><p class="hint">Your group can see these. Used to pick each new group’s two activities.</p><div class="acts" id="meActs"></div></div>
+        </div>
+
+        <div class="sec">
+          <h3 class="sec-title">What suits you</h3>
+          <div class="card">
+            <fieldset class="q"><legend>How much chat</legend><div class="tiers" id="meStyle"></div></fieldset>
+            <fieldset class="q"><legend>Days that never work</legend><p class="hint">Used when groups are formed. Changing them doesn’t move your current group.</p><div class="days" id="meDays"></div></fieldset>
+            <label class="sw" for="meRemind"><span><b>Reminder emails</b><small>The day before and 2 hours before</small></span><input type="checkbox" id="meRemind" role="switch"></label>
+            <label class="sw" for="meNoFollow"><span><b>Don’t contact me if I miss sessions</b><small>No check-in messages about absences</small></span><input type="checkbox" id="meNoFollow" role="switch"></label>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3 class="sec-title">Appearance</h3>
+          <div class="card">
+            <div class="tiers three" id="themeOpts">
+              <button class="tier" data-theme-choice="system" aria-pressed="false"><b>Automatic</b><small>Like your phone</small></button>
+              <button class="tier" data-theme-choice="light" aria-pressed="false"><b>Light</b></button>
+              <button class="tier" data-theme-choice="dark" aria-pressed="false"><b>Dark</b></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h3 class="sec-title">Account</h3>
+          <div class="card">
+            <div class="acct"><span>Email</span><b id="meEmail"></b></div>
+            <div class="acct"><span>University</span><b id="meUniName"></b></div>
+            <div class="acct"><span>Status</span><b id="meStatus"></b></div>
+            <p class="hint">Regulars stores your name, email, the choices on this page, your replies, attendance recorded by your host, and anything you send us. Coordinators see your record to run the programme; your university sees only totals.</p>
+            <a class="linkout" id="mePrivacy" href="#" target="_blank" rel="noopener">Privacy notice ↗</a>
+            <a class="linkout" id="meData" href="#">Ask for a copy or deletion of your data</a>
+            <button class="btn ghost" id="leaveBtn">Leave Regulars</button>
+            <button class="btn ghost" id="signOut">Sign out</button>
+          </div>
+        </div>
+      </section>
+
+      <button class="going" id="going" hidden aria-label="Your plan. Tap to go back.">
+        <span class="g-time" id="gTime"></span>
+        <span class="g-place" id="gPlace"></span>
+        <span class="g-count"><b id="gCount"></b> coming</span>
+      </button>
+    </main>
+
+    <nav class="tabs" id="tabs" hidden aria-label="Sections">
+      <button data-tab="sc-week" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>This week</button>
+      <button data-tab="sc-group"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><circle cx="17" cy="10" r="2.5"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M14.5 15.2c.8-.5 1.6-.7 2.5-.7 2 0 3.4 1.2 4 3.5"/></svg>Group</button>
+      <button data-tab="sc-vote"><span class="tabdot" id="voteDot" hidden></span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4" width="15" height="17" rx="3"/><path d="M8.5 12.5l2.3 2.3 4.7-5.3"/></svg>Vote</button>
+      <button data-tab="sc-support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg>Support</button>
+      <button data-tab="sc-perks" id="perksTab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8A1.5 1.5 0 0 1 5 6.5h14A1.5 1.5 0 0 1 20.5 8v2.3a1.8 1.8 0 0 0 0 3.4V16a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 16v-2.3a1.8 1.8 0 0 0 0-3.4z"/><path d="M14.5 7v1.5M14.5 11.25v1.5M14.5 15.5V17"/></svg>Perks</button>
+    </nav>
+  </div>
+</div>
+
+
+<script src="demo-data.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body></html>

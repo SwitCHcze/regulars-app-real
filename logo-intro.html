@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regulars – logo intro</title>
+<!--
+  Animated Regulars logo, for videos and presentations.
+  Open logo-intro.html, then click (or press Space) to replay.
+  Options (add to the address):
+    ?bg=blue | light | dark | none   background (none = transparent, for screen capture tools that support it)
+    ?tagline=Your%20text              optional line under the logo
+    ?loop=1                           replay every 5 seconds
+    ?wake=3                           start on a black screen for 3 seconds, then switch on like a phone screen
+-->
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:block;src:url(fonts/archivo-latin.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:block;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--bg:#2E47D6;--ink:#FFFFFF;--dot-a:#FFFFFF;--dot-b:#D3EE7A;--sub:rgba(255,255,255,.78)}
+body[data-bg="light"]{--bg:#F6F7FB;--ink:#171A33;--dot-a:#2E47D6;--dot-b:#D3EE7A;--sub:#5E6382}
+body[data-bg="dark"]{--bg:#11132A;--ink:#ECEEFA;--dot-a:#7D91FF;--dot-b:#B9D95E;--sub:#A3A8C7}
+body[data-bg="none"]{--bg:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);display:grid;place-items:center;overflow:hidden;cursor:pointer;-webkit-font-smoothing:antialiased}
+.stage{--s:min(15vmin,10.5vw);display:grid;justify-items:center;gap:calc(var(--s)*.21)}
+.logo{display:flex;align-items:center;gap:calc(var(--s)*.28);font:900 var(--s)/1 "Archivo","Arial Narrow",sans-serif;font-stretch:125%;letter-spacing:-.02em;color:var(--ink)}
+.dots{display:grid;grid-template-columns:repeat(3,calc(var(--s)*.313));gap:calc(var(--s)*.157);flex:none}
+.dots b{width:calc(var(--s)*.313);height:calc(var(--s)*.313);border-radius:50%;background:var(--dot-a);transform:scale(0);opacity:0}
+.dots b:nth-child(2n){background:var(--dot-b)}
+.word{display:block;clip-path:inset(-20% 100% -20% 0);transform:translateX(calc(var(--s)*-.2))}
+.tag{font:600 calc(var(--s)*.24)/1.2 "Archivo",sans-serif;font-stretch:100%;color:var(--sub);opacity:0;transform:translateY(calc(var(--s)*.1))}
+.tag:empty{display:none}
+.off{position:fixed;inset:0;background:#000;z-index:9;pointer-events:none;opacity:0}
+.off.on{opacity:1}
+.off.wake{animation:wake .45s ease-out both}
+@keyframes wake{0%{opacity:1}35%{opacity:.35;background:#fff}100%{opacity:0;background:#fff}}
+
+/* Timeline: dots pop in (0–0.9s), wordmark wipes in (0.85–1.5s), tagline (1.6–2.1s), hold. */
+.play .dots{animation:groupIn .9s cubic-bezier(.2,.8,.2,1) both}
+.play .dots b{animation:pop .55s cubic-bezier(.34,1.56,.64,1) both}
+.play .dots b:nth-child(1){animation-delay:.00s}
+.play .dots b:nth-child(2){animation-delay:.08s}
+.play .dots b:nth-child(3){animation-delay:.16s}
+.play .dots b:nth-child(4){animation-delay:.24s}
+.play .dots b:nth-child(5){animation-delay:.32s}
+.play .dots b:nth-child(6){animation-delay:.40s}
+.play .logo{animation:center .65s cubic-bezier(.65,0,.35,1) .85s both}
+.play .word{animation:wipe .65s cubic-bezier(.65,0,.35,1) .85s both}
+.play .tag{animation:rise .5s ease-out 1.6s both}
+@keyframes pop{0%{transform:scale(0);opacity:0}60%{opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes groupIn{from{transform:rotate(-12deg)}to{transform:rotate(0)}}
+@keyframes wipe{from{clip-path:inset(-20% 100% -20% 0);transform:translateX(calc(var(--s)*-.2))}to{clip-path:inset(-20% 0 -20% 0);transform:translateX(0)}}
+@keyframes center{from{transform:translateX(var(--shift,0px))}to{transform:translateX(0)}}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.play .dots,.play .dots b,.play .word,.play .tag{animation-duration:.01s;animation-delay:0s}}
+</style>
+</head>
+<body>
+<div class="off" id="off"></div>
+<div class="stage" id="stage" role="img" aria-label="Regulars">
+  <div class="logo"><i class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="word">Regulars</span></div>
+  <div class="tag" id="tag"></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+document.body.dataset.bg = q.get('bg') || 'blue';
+document.getElementById('tag').textContent = q.get('tagline') || '';
+const stage = document.getElementById('stage');
+const logo = document.querySelector('.logo'), word = document.querySelector('.word');
+function measure(){ const gap = parseFloat(getComputedStyle(logo).columnGap) || 0; logo.style.setProperty('--shift', ((word.offsetWidth + gap) / 2) + 'px'); }
+addEventListener('resize', measure);
+function play(){ measure(); stage.classList.remove('play'); void stage.offsetWidth; stage.classList.add('play'); }
+const off = document.getElementById('off'), wake = parseFloat(q.get('wake') || '0');
+function start(){
+  if (!wake) return play();
+  off.className = 'off on'; stage.classList.remove('play');
+  setTimeout(() => { off.className = 'off wake'; setTimeout(play, 350); }, wake * 1000);
+}
+document.fonts.ready.then(start);
+addEventListener('click', start);
+addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(); } });
+if (q.get('loop') === '1') setInterval(play, 5000);
+</script>
+</body>
+</html>
