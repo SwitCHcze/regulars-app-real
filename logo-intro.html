@@ -11,6 +11,7 @@
     ?bg=blue | light | dark | none   background (none = transparent, for screen capture tools that support it)
     ?tagline=Your%20text              optional line under the logo
     ?loop=1                           replay every 5 seconds
+    ?wake=3                           start on a black screen for 3 seconds, then switch on like a phone screen
 -->
 <style>
 @font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:block;src:url(fonts/archivo-latin.woff2) format('woff2')}
@@ -21,14 +22,18 @@ body[data-bg="dark"]{--bg:#11132A;--ink:#ECEEFA;--dot-a:#7D91FF;--dot-b:#B9D95E;
 body[data-bg="none"]{--bg:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--bg);display:grid;place-items:center;overflow:hidden;cursor:pointer;-webkit-font-smoothing:antialiased}
-.stage{display:grid;justify-items:center;gap:3.2vmin}
-.logo{display:flex;align-items:center;gap:4.2vmin;font:900 15vmin/1 "Archivo","Arial Narrow",sans-serif;font-stretch:125%;letter-spacing:-.02em;color:var(--ink)}
-.dots{display:grid;grid-template-columns:repeat(3,4.7vmin);gap:2.35vmin;flex:none}
-.dots b{width:4.7vmin;height:4.7vmin;border-radius:50%;background:var(--dot-a);transform:scale(0);opacity:0}
+.stage{--s:min(15vmin,10.5vw);display:grid;justify-items:center;gap:calc(var(--s)*.21)}
+.logo{display:flex;align-items:center;gap:calc(var(--s)*.28);font:900 var(--s)/1 "Archivo","Arial Narrow",sans-serif;font-stretch:125%;letter-spacing:-.02em;color:var(--ink)}
+.dots{display:grid;grid-template-columns:repeat(3,calc(var(--s)*.313));gap:calc(var(--s)*.157);flex:none}
+.dots b{width:calc(var(--s)*.313);height:calc(var(--s)*.313);border-radius:50%;background:var(--dot-a);transform:scale(0);opacity:0}
 .dots b:nth-child(2n){background:var(--dot-b)}
-.word{display:block;clip-path:inset(-20% 100% -20% 0);transform:translateX(-3vmin)}
-.tag{font:600 3.6vmin/1.2 "Archivo",sans-serif;font-stretch:100%;color:var(--sub);opacity:0;transform:translateY(1.5vmin)}
+.word{display:block;clip-path:inset(-20% 100% -20% 0);transform:translateX(calc(var(--s)*-.2))}
+.tag{font:600 calc(var(--s)*.24)/1.2 "Archivo",sans-serif;font-stretch:100%;color:var(--sub);opacity:0;transform:translateY(calc(var(--s)*.1))}
 .tag:empty{display:none}
+.off{position:fixed;inset:0;background:#000;z-index:9;pointer-events:none;opacity:0}
+.off.on{opacity:1}
+.off.wake{animation:wake .45s ease-out both}
+@keyframes wake{0%{opacity:1}35%{opacity:.35;background:#fff}100%{opacity:0;background:#fff}}
 
 /* Timeline: dots pop in (0–0.9s), wordmark wipes in (0.85–1.5s), tagline (1.6–2.1s), hold. */
 .play .dots{animation:groupIn .9s cubic-bezier(.2,.8,.2,1) both}
@@ -44,13 +49,14 @@ body{background:var(--bg);display:grid;place-items:center;overflow:hidden;cursor
 .play .tag{animation:rise .5s ease-out 1.6s both}
 @keyframes pop{0%{transform:scale(0);opacity:0}60%{opacity:1}100%{transform:scale(1);opacity:1}}
 @keyframes groupIn{from{transform:rotate(-12deg)}to{transform:rotate(0)}}
-@keyframes wipe{from{clip-path:inset(-20% 100% -20% 0);transform:translateX(-3vmin)}to{clip-path:inset(-20% 0 -20% 0);transform:translateX(0)}}
+@keyframes wipe{from{clip-path:inset(-20% 100% -20% 0);transform:translateX(calc(var(--s)*-.2))}to{clip-path:inset(-20% 0 -20% 0);transform:translateX(0)}}
 @keyframes center{from{transform:translateX(var(--shift,0px))}to{transform:translateX(0)}}
 @keyframes rise{to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.play .dots,.play .dots b,.play .word,.play .tag{animation-duration:.01s;animation-delay:0s}}
 </style>
 </head>
 <body>
+<div class="off" id="off"></div>
 <div class="stage" id="stage" role="img" aria-label="Regulars">
   <div class="logo"><i class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></i><span class="word">Regulars</span></div>
   <div class="tag" id="tag"></div>
@@ -64,9 +70,15 @@ const logo = document.querySelector('.logo'), word = document.querySelector('.wo
 function measure(){ const gap = parseFloat(getComputedStyle(logo).columnGap) || 0; logo.style.setProperty('--shift', ((word.offsetWidth + gap) / 2) + 'px'); }
 addEventListener('resize', measure);
 function play(){ measure(); stage.classList.remove('play'); void stage.offsetWidth; stage.classList.add('play'); }
-document.fonts.ready.then(play);
-addEventListener('click', play);
-addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); play(); } });
+const off = document.getElementById('off'), wake = parseFloat(q.get('wake') || '0');
+function start(){
+  if (!wake) return play();
+  off.className = 'off on'; stage.classList.remove('play');
+  setTimeout(() => { off.className = 'off wake'; setTimeout(play, 350); }, wake * 1000);
+}
+document.fonts.ready.then(start);
+addEventListener('click', start);
+addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); start(); } });
 if (q.get('loop') === '1') setInterval(play, 5000);
 </script>
 </body>
