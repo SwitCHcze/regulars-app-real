@@ -332,7 +332,8 @@ function renderWelcome() {
 document.addEventListener('click', async e => {
   if (e.target.id !== 'declineInvite') return;
   if (!online()) return toast('You’re offline, so nothing was sent.', true);
-  await post('/api/decline/', { code: draft.invite });
+  try { await post('/api/decline/', { code: draft.invite }); }
+  catch (err) { return toast('Couldn’t reach the Regulars server. Nothing was changed.', true); }
   $('welcomeActions').innerHTML = '<p class="hint on-accent-hint">No problem. Nothing about you has been recorded and nobody will contact you.</p>';
 });
 
@@ -541,6 +542,10 @@ function checkDetails() {
 
 $('sc-verify').addEventListener('submit', async e => {
   e.preventDefault();
+  try { await submitVerify(); }
+  catch (err) { verifyError('Couldn’t reach the Regulars server. Nothing was changed. Please try again.'); }
+});
+async function submitVerify() {
   if (!online()) return verifyError('You’re offline, so nothing was sent.');
   const problem = checkDetails();
   if (problem) return verifyError(problem);
@@ -584,7 +589,7 @@ $('sc-verify').addEventListener('submit', async e => {
   await fetchState();
   codeStage = 'done';
   await join();
-});
+}
 
 async function join() {
   go('sc-match');
@@ -668,7 +673,7 @@ function showJoined() {
   const ruledOut = p.unavailable_days.map(d => WEEK[d]);
   const likes = prog.activities.filter(a => p.interest_ids.includes(a.id)).map(a => a.name);
   const style = prog.styles.find(s => s.id === p.interaction_style);
-  $('obWhy').innerHTML = [likes.length ? `What you’d fancy: ${listWords(likes)}` : 'Open to anything', ruledOut.length ? `Days that never work: ${listWords(ruledOut)}` : 'Any day could work', style ? `How much chat: ${esc(style.label)}` : null]
+  $('obWhy').innerHTML = [likes.length ? `What you’d fancy: ${listWords(likes)}` : 'Open to anything', ruledOut.length ? `Days that never work: ${listWords(ruledOut)}` : 'Any day could work', style ? `How much chat: ${style.label}` : null]
     .filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('');
   const heading = $('obDone').querySelector('h2'); heading.tabIndex = -1; heading.focus();
 }
@@ -785,7 +790,7 @@ function formatClock(ms) {
   return [Math.floor(t / 3600), Math.floor((t % 3600) / 60), t % 60].map(n => String(n).padStart(2, '0')).join(':');
 }
 
-let refreshingVote = false;
+let refreshingVote = false, lastExpiredRefresh = 0;
 function tickVotes() {
   const now = Date.now() + serverOffset;
   document.querySelectorAll('[data-starts]').forEach(el => {
@@ -800,7 +805,7 @@ function tickVotes() {
     el.textContent = formatClock(left);
     const bar = el.closest('.vote').querySelector('[data-bar]');
     if (bar) bar.style.width = Math.max(0, Math.min(100, left / (closes - opened) * 100)) + '%';
-    if (left <= 0 && !refreshingVote) { refreshingVote = true; refreshFromServer().finally(() => { refreshingVote = false; }); }
+    if (left <= 0 && !refreshingVote && Date.now() - lastExpiredRefresh > 15000) { refreshingVote = true; lastExpiredRefresh = Date.now(); refreshFromServer().finally(() => { refreshingVote = false; }); }
   });
 }
 setInterval(tickVotes, 1000);
@@ -1007,7 +1012,7 @@ function renderChoices() {
   // 4: skip
   const left = p.skips_allowed - p.skips_used;
   html += `<div class="card"><span class="label">3 · Skip this offer</span>
-    <p>${left > 0 ? `You stay on the waiting list in the same place. This uses ${p.skips_used + 1 === 1 ? 'the first' : 'the second'} of your ${p.skips_allowed} skips.` : `You’ve used your ${p.skips_allowed} skips, so skipping again moves you to the back of the waiting list.`}</p>
+    <p>${left > 0 ? `You stay on the waiting list in the same place. This uses ${['the first', 'the second'][p.skips_used] || 'skip ' + (p.skips_used + 1)} of your ${p.skips_allowed} skips.` : `You’ve used your ${p.skips_allowed} skips, so skipping again moves you to the back of the waiting list.`}</p>
     <button class="btn ghost" data-act="offer" data-answer="decline" data-id="${o.membership_id}">Skip this offer</button></div>`;
   // While the group is deciding, the timer and answers come first.
   if (voteOpen) html = voteCardHTML(v, { asker: true }) + html;
@@ -1199,7 +1204,7 @@ function renderBefore(s, p) {
   const plan = leading(s);
   $('beforeTitle').textContent = s.first_time ? 'Before your first meetup' : 'Before you go';
   $('fMeet').textContent = `${v.name}, ${v.area}. Meeting point: ${v.meeting_point}.`;
-  $('dirLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.area);
+  $('dirLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.name + ', ' + v.area);
   $('dirLink').textContent = `Directions to ${v.name} ↗`;
   $('fArrive').textContent = plan.first_five_minutes;
   $('fWho').textContent = `Up to ${p.group.capacity} people from your group, the same each week.` + (s.host ? ` ${s.host.name}, your volunteer host (a trained student), is there to say hi and get things started${s.host.recognise ? ` – ${s.host.recognise}` : ''}.` : ' A Regulars host will be confirmed.') + ` About ${s.duration} minutes.`;
@@ -1545,6 +1550,8 @@ function renderProfile() {
   $('meStatus').textContent = p.status_label;
   $('mePrivacy').href = prog.urls.privacy;
   $('leaveBtn').hidden = p.status === 'withdrawn';
+  $('leaveBtn').dataset.armed = ''; $('leaveBtn').textContent = 'Leave Regulars';
+  $('signOut').textContent = 'Sign out';
   renderPause(p, prog);
   updateThemeButtons();
 }
