@@ -325,7 +325,7 @@ function renderWelcome() {
   }
   $('welcomeActions').innerHTML = html;
   $('signedInAs').hidden = !S.user;
-  if (S.user) $('signedInAs').innerHTML = `Signed in as ${esc(S.user.email)}` + (S.user.staff ? ` · <a href="${S.urls.staff}">Operations</a>` : '');
+  if (S.user) $('signedInAs').innerHTML = `Signed in as ${esc(S.user.email)}` + (S.user.staff ? ` · <a href="${esc(S.urls.staff)}">Operations</a>` : '');
 }
 
 document.addEventListener('click', async e => {
@@ -350,7 +350,7 @@ function agreeHTML() {
     <li><b>Concerns</b> go only to the designated safety lead. If someone may be at risk of serious harm, they may need to involve others – they’ll tell you if they can.</li>
     ${p.monitoring_hours ? `<li><b>When messages are read:</b> ${esc(p.monitoring_hours)}. It isn’t an emergency service.</li>` : ''}
     <li>This first pilot is for students aged 18 or over.</li>
-  </ul><p><a class="linkout" href="${p.urls.privacy}" target="_blank" rel="noopener">Full privacy notice ↗</a></p>`;
+  </ul><p><a class="linkout" href="${esc(p.urls.privacy)}" target="_blank" rel="noopener">Full privacy notice ↗</a></p>`;
 }
 
 function renderHow() {
@@ -666,7 +666,7 @@ function showJoined() {
   const ruledOut = p.unavailable_days.map(d => WEEK[d]);
   const likes = prog.activities.filter(a => p.interest_ids.includes(a.id)).map(a => a.name);
   const style = prog.styles.find(s => s.id === p.interaction_style);
-  $('obWhy').innerHTML = [likes.length ? `What you’d fancy: ${listWords(likes)}` : 'Open to anything', ruledOut.length ? `Days that never work: ${listWords(ruledOut)}` : 'Any day could work', style ? `How much chat: ${style.label}` : null]
+  $('obWhy').innerHTML = [likes.length ? `What you’d fancy: ${listWords(likes)}` : 'Open to anything', ruledOut.length ? `Days that never work: ${listWords(ruledOut)}` : 'Any day could work', style ? `How much chat: ${esc(style.label)}` : null]
     .filter(Boolean).map(t => `<li>${esc(t)}</li>`).join('');
   const heading = $('obDone').querySelector('h2'); heading.tabIndex = -1; heading.focus();
 }
@@ -853,7 +853,7 @@ function renderWeek() {
     <p>That’s a day you said never works. You keep your place – or, with no penalty:</p>
     <div class="row"><button class="btn ghost" data-go="sc-choices">Find another group</button><button class="btn ghost" data-act="waiting">Back to the waiting list (same place)</button></div></div>`;
   if (p.release_notice) card += '<div class="card warn"><b>Would you like to keep your place?</b><p>We haven’t seen you for a while. That’s fine – just say whether you’re coming next time and your place is kept.</p></div>';
-  if (p.programme_ending) card += `<div class="card soft-note"><b>The programme is ending soon</b><p>Want to stay in touch with people from your group? You can share your email with others who also choose to.</p><a class="linkout" href="${p.links.stay_in_touch}">Stay in touch (optional) ↗</a>${p.links.feedback ? ` <a class="linkout" href="${p.links.feedback}">Three short feedback questions ↗</a>` : ''}</div>`;
+  if (p.programme_ending) card += `<div class="card soft-note"><b>The programme is ending soon</b><p>Want to stay in touch with people from your group? You can share your email with others who also choose to.</p><a class="linkout" href="${esc(p.links.stay_in_touch)}">Stay in touch (optional) ↗</a>${p.links.feedback ? ` <a class="linkout" href="${esc(p.links.feedback)}">Three short feedback questions ↗</a>` : ''}</div>`;
   if (p.intro && p.status !== 'awaiting_group') card += `<div class="card soft-note"><b>Your introduction:</b> ${esc(p.intro.status_label)}${p.intro.when ? ' – ' + esc(p.intro.when) : ''}</div>`;
   $('statusCard').innerHTML = card;
   renderCheckIn(p);
@@ -1088,7 +1088,7 @@ function renderToday(s, p) {
     <p><b>${esc(s.venue.meeting_point)}</b> · ${esc(s.venue.name)}${s.host ? `<br>Look for ${esc(s.host.name)}${s.host.recognise ? ` – ${esc(s.host.recognise)}` : ''}` : ''}</p>
     <div class="row">
       <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.venue.name + ", " + s.venue.area)}" target="_blank" rel="noopener">Directions</a>
-      ${s.ping_open ? `<button class="btn primary" data-act="here">I’m here</button>` : `<a class="btn primary" href="${s.ics_url}">Add to calendar</a>`}
+      ${s.ping_open ? `<button class="btn primary" data-act="here">I’m here</button>` : `<a class="btn primary" href="${esc(s.ics_url)}">Add to calendar</a>`}
     </div>
     ${s.ping_open ? `<button class="btn ghost" data-act="late">Running 10 min late</button>` : ''}
     ${sent ? `<p class="sent" role="status">✓ ${sent}</p>` : ''}
@@ -1430,7 +1430,7 @@ function renderSupport() {
   const programs = UNI_PROGRAMS[prog.institution.theme] || [];
   $('uniProgramsCard').hidden = !programs.length;
   $('uniShort').textContent = prog.institution.name;
-  $('uniPrograms').innerHTML = programs.map(pr => `<div class="rule r4"><div><b>${esc(pr.name)}</b><p>${esc(pr.about)}</p><p class="hint">${esc(pr.when)}</p><a class="linkout" href="${pr.link}" target="_blank" rel="noopener">More info ↗</a></div></div>`).join('');
+  $('uniPrograms').innerHTML = programs.map(pr => `<div class="rule r4"><div><b>${esc(pr.name)}</b><p>${esc(pr.about)}</p><p class="hint">${esc(pr.when)}</p><a class="linkout" href="${esc(pr.link)}" target="_blank" rel="noopener">More info ↗</a></div></div>`).join('');
 }
 
 
