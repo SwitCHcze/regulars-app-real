@@ -69,7 +69,8 @@ function saveDraft() { try { sessionStorage.setItem('regulars-draft', JSON.strin
 function clearDraft() { try { sessionStorage.removeItem('regulars-draft'); } catch (e) {} }
 
 let S = null;   // the latest state from the server
-let draft = loadDraft() || { programme: null, invite: '', friend: '', interest_ids: [], open: false, interaction_style: '', unavailable_days: [], needs_step_free: false, prefers_quieter: false };
+const emptyDraft = () => ({ programme: null, invite: '', friend: '', interest_ids: [], open: false, interaction_style: '', unavailable_days: [], needs_step_free: false, prefers_quieter: false });
+let draft = loadDraft() || emptyDraft();
 if (INVITE) draft.invite = INVITE;
 if (FRIEND) draft.friend = FRIEND;
 draft.unavailable_days = Array.isArray(draft.unavailable_days) ? draft.unavailable_days : [];   // older saved drafts
@@ -479,6 +480,7 @@ function nameFromEmail(email) {
   const name = email.split('@')[0].split(/[._\-+0-9]/)[0];
   return name ? name[0].toUpperCase() + name.slice(1) : '';
 }
+const looksLikeEmail = email => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 const emailDomainOk = email => (programme().institution.email_domains || []).includes((email.split('@')[1] || '').toLowerCase());
 
 let nameTyped = false;
@@ -547,7 +549,7 @@ $('sc-verify').addEventListener('submit', async e => {
 
   if (codeStage === 'email' && !S.email_code_signin) {
     // No emailed code: typing an approved university email signs you in (students only).
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return verifyError('Use your university email.');
+    if (!looksLikeEmail(email)) return verifyError('Use your university email.');
     const r = await post('/api/auth/email/', { email });
     if (!r.ok) return verifyError((r.data && r.data.error) || 'That didn’t work. Please try again.');
     S = r.data; CSRF = S.csrf || CSRF;
@@ -557,7 +559,7 @@ $('sc-verify').addEventListener('submit', async e => {
     return;
   }
   if (codeStage === 'email') {
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return verifyError('Use your university email.');
+    if (!looksLikeEmail(email)) return verifyError('Use your university email.');
     const start = await post('/api/auth/start/', { email });
     if (!start.ok) return verifyError((start.data && start.data.error) || 'That didn’t work. Please try again.');
     const req = await post('/_allauth/browser/v1/auth/code/request', { email });
@@ -1613,7 +1615,6 @@ $('installBtn').onclick = async () => { if (!installPrompt) return; installPromp
 const onIPhone = /iphone|ipad|ipod/i.test(navigator.userAgent);
 const alreadyInstalled = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 $('iosHint').hidden = !(onIPhone && !alreadyInstalled);
-// Demo copy: no service worker.
 
 
 /* ==========================================================
@@ -1641,7 +1642,7 @@ document.addEventListener('visibilitychange', async () => {
 // Demo copy: reload from the stand-in server after jumping to another stage.
 window.REGULARS_DEMO_REFRESH = async () => {
   clearDraft();
-  draft = { programme: null, invite: '', friend: '', interest_ids: [], open: false, interaction_style: '', unavailable_days: [], needs_step_free: false, prefers_quieter: false };
+  draft = emptyDraft();
   codeStage = 'email'; nameTyped = false; howFollowUp = false; tasterReply = null; redeeming = null; perkFilter = 'all';
   await fetchState(); applyProgramme();
   go(S.participant ? 'sc-week' : 'sc-welcome');
