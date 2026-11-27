@@ -568,3 +568,76 @@ body.busy .btn,body.busy .minibtn,body.busy .tier{cursor:progress}
 .sw-who{display:flex;align-items:center;gap:12px;min-width:0}
 .sw-who .av{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font:750 14px var(--display);background:var(--soft);color:var(--ink)}
 #againMembers{gap:16px}
+
+/* ==========================================================
+   Polish pass (27 Nov 2026): spacing, touch targets, hover and
+   press feedback. Looks only; no screen, text or control removed.
+   ========================================================== */
+html{-webkit-tap-highlight-color:transparent}
+p,li,small{text-wrap:pretty}
+.view{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+
+/* Empty placeholders no longer leave double gaps; stacked status cards get the same gap as everything else */
+#statusCard:empty,#todayCard:empty,#nextStep:empty{display:none}
+#statusCard{display:grid;gap:20px}
+/* A status line with nothing to say takes no room (it stays in the page for screen readers) */
+.card > .msg:empty,.screen > .msg:empty{min-height:0}
+.card:has(> .msg:empty:last-child){padding-bottom:6px}
+.screen:has(> .msg:empty:last-child){padding-bottom:12px}
+#otherBody{display:grid;gap:10px}
+.check .row .btn{font-size:15px;padding-inline:6px}
+
+/* Fold-out cards: real spacing between the rows inside, and a clearer open/close mark */
+.fold[open]{gap:0}
+.fold[open] summary{margin-bottom:0}
+.fold[open] > :not(summary){margin-top:14px}
+.fold summary{min-height:28px}
+.fold summary::after{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--ink);display:grid;place-items:center;font-size:18px}
+.rule p{line-height:1.45}
+.hint{line-height:1.45}
+
+/* Choice buttons: text sits at the top, smooth press, hover on a computer */
+.tier{align-content:start}
+.tier b{line-height:1.25}
+.tiers.three:has(> .tier:nth-child(4):last-child){grid-template-columns:1fr 1fr}
+.act,.tier,.day,.chip,.minibtn,.btn,.tabs button,.perk,.themebtn{transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s,transform .1s}
+.day{min-height:44px;display:grid;place-items:center;padding:0}
+.minibtn{min-height:38px;padding:9px 16px}
+.minibtn:active:not(:disabled),.act:active,.tier:active,.chip:active,.perk:active{transform:scale(.98)}
+.back{min-height:40px}
+.themebtn,.me-av{width:38px;height:38px}
+.row .btn{padding-inline:10px;line-height:1.2}
+.fld input:focus-visible,.fld textarea:focus-visible{outline-offset:0;border-color:var(--accent)}
+.fld input::placeholder,.fld textarea::placeholder{color:var(--muted);opacity:.75}
+@media (hover:hover){
+  .btn.primary:hover:not(:disabled),.btn.lime:hover:not(:disabled),.minibtn:hover:not(:disabled):not(.on):not(.ghostmini){filter:brightness(1.08)}
+  .btn.ghost:hover:not(:disabled):not([aria-pressed="true"]),.minibtn.ghostmini:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+  :is(.act,.tier,.day,.chip):hover:not([aria-pressed="true"]):not(:disabled){border-color:var(--field)}
+  .perk:hover{box-shadow:0 10px 24px -16px color-mix(in srgb,var(--ink) 45%,transparent)}
+  .tabs button:hover:not([aria-current="page"]){color:var(--ink)}
+  .back:hover,.linkout:hover{text-decoration:underline}
+  .themebtn:hover{border-color:var(--field)}
+}
+
+/* Switch rows: the small text reads as one tidy block */
+.sw small{display:block;line-height:1.35;margin-top:2px}
+.sw b{line-height:1.3}
+
+/* Faces in lists: a little colour so the group doesn't look like one person repeated */
+:is(.members li,#againMembers .sw):nth-child(3n+2) .av:not([data-me]){background:var(--pink);color:var(--pink-ink)}
+:is(.members li,#againMembers .sw):nth-child(3n) .av:not([data-me]){background:var(--lime);color:var(--lime-ink)}
+
+/* Notes and sections */
+.card.soft-note{padding:14px 16px;gap:4px;box-shadow:none}
+.sec-title{font-size:17px}
+.screen > .sec{margin-top:4px}
+.about .tag{border-radius:10px;line-height:1.5}
+.steps-list li{line-height:1.45}
+
+/* Demo strip: two tidy rows instead of wrapped text */
+.demo-strip{padding:10px 16px;gap:8px}
+.demo-strip span{min-width:200px}
+.demo-strip select{flex:1 1 100%;font-size:13px;padding:7px 10px}
+
+/* Messages slide in */
+@media (prefers-reduced-motion:no-preference){.toast:not([hidden]){animation:drop .25s ease-out}}
