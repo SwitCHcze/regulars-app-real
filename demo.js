@@ -51,7 +51,7 @@ function applyMe() {
 
 function setStage(name) {
   stage = name;
-  cur = prepare(name === 'anon' ? 'anon' : name);
+  cur = prepare(name);
   applyMe();
 }
 
